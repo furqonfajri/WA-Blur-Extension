@@ -1,0 +1,32 @@
+/* ===== WA Blur - styles.css ===== */
+
+.wablur-active {
+  filter: blur(6px) !important;
+  transition: filter 0.15s ease-in-out !important;
+  cursor: pointer;
+}
+
+.wablur-active:hover {
+  filter: blur(0) !important;
+}
+
+/* Avatar / foto profil biasanya bulat, blur lebih ringan supaya tidak terlalu berat */
+img.wablur-active,
+[data-testid="default-user"].wablur-active {
+  filter: blur(8px) !important;
+}
+
+img.wablur-active:hover,
+[data-testid="default-user"].wablur-active:hover {
+  filter: blur(0) !important;
+}
+
+/* Indikator kecil di pojok extension popup */
+.wablur-badge {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.wablur-badge.on { background: #25D366; }
+.wablur-badge.off { background: #9aa0a6; }

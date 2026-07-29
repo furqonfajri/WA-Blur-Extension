@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "WA Blur - Privasi WhatsApp Web",
+  "version": "1.0.0",
+  "description": "Blur otomatis daftar chat, isi pesan, dan foto profil di WhatsApp Web. Sekali aktif, tetap blur setiap kali dibuka sampai kamu matikan.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z",
+        "mac": "Command+Shift+Z"
+      },
+      "description": "Nyalakan/matikan WA Blur"
+    }
+  }
+}
